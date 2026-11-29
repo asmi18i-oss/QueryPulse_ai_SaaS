@@ -58,7 +58,7 @@ def ring_svg(pct, color, label):
     offset = c * (1 - pct / 100.0)
     return (
         f'<div style="text-align:center;margin:8px 0;">'
-        f'<div style="font-size:0.74rem;font-weight:600;color:#475569;margin-bottom:4px;">{label}</div>'
+        f'<div style="font-size:0.76rem;font-weight:700;color:#334155;margin-bottom:4px;">{label}</div>'
         f'<svg width="82" height="82" viewBox="0 0 82 82">'
         f'<circle cx="41" cy="41" r="{r}" fill="none" stroke="#e2e8f0" stroke-width="7"/>'
         f'<circle cx="41" cy="41" r="{r}" fill="none" stroke="{color}" stroke-width="7" '
@@ -76,6 +76,85 @@ st.markdown("""
 *, *::before, *::after { box-sizing: border-box; }
 html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: #f3f5f9 !important; color: #0f172a !important; }
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #f3f5f9 !important; }
+
+/* Force High-Contrast Light Mode on ALL Main Buttons, Tabs, Inputs & Alerts */
+[data-testid="stMain"] .stButton > button,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button,
+[data-testid="stMain"] [data-testid="stLinkButton"] > a {
+    background-color: #ffffff !important;
+    color: #4c1d95 !important;
+    border: 1.5px solid #5b21b6 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06) !important;
+}
+[data-testid="stMain"] .stButton > button *,
+[data-testid="stMain"] [data-testid="stDownloadButton"] > button *,
+[data-testid="stMain"] [data-testid="stLinkButton"] > a * {
+    color: #4c1d95 !important;
+}
+[data-testid="stMain"] .stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+[data-testid="stMain"] .stButton > button[kind="primary"] * {
+    color: #ffffff !important;
+}
+
+/* Tabs Styling - No Black Strip */
+[data-baseweb="tab-list"] {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 4px 8px !important;
+    gap: 6px !important;
+}
+[data-baseweb="tab"] {
+    background-color: transparent !important;
+    color: #334155 !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+}
+[data-baseweb="tab"] * {
+    color: #334155 !important;
+}
+[aria-selected="true"][data-baseweb="tab"] {
+    background-color: #ede9fe !important;
+}
+[aria-selected="true"][data-baseweb="tab"] * {
+    color: #4c1d95 !important;
+}
+
+/* Main Area Inputs, Textarea & Alerts */
+[data-testid="stMain"] input,
+[data-testid="stMain"] textarea,
+[data-testid="stMain"] [data-baseweb="input"] > div,
+[data-testid="stMain"] [data-baseweb="textarea"] > div,
+[data-testid="stMain"] [data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stMain"] [data-testid="stAlert"] {
+    background-color: #eef2ff !important;
+    border: 1px solid #c7d2fe !important;
+    border-radius: 12px !important;
+}
+[data-testid="stMain"] [data-testid="stAlert"] * {
+    color: #1e1b4b !important;
+}
+[data-testid="stMain"] [data-testid="stExpander"] {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+[data-testid="stMain"] [data-testid="stExpander"] summary,
+[data-testid="stMain"] [data-testid="stExpander"] summary * {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
 
 /* Royal Purple Sidebar */
 [data-testid="stSidebar"] { background: linear-gradient(180deg, #4c1d95 0%, #3b0764 100%) !important; border-right: 1px solid #6d28d9 !important; }
@@ -97,42 +176,42 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
 .hero-purple { background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 55%, #312e81 100%); border-radius: 16px; padding: 18px 22px; margin-bottom: 14px; color: #ffffff !important; box-shadow: 0 8px 24px rgba(76,29,149,0.22); overflow: hidden; }
 .hero-purple h2, .hero-purple p, .hero-purple div { color: #ffffff !important; word-wrap: break-word; }
 .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.badge-light { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #ffffff !important; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 5px 5px 0 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.badge-light { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #ffffff !important; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 5px 5px 0 0; }
 .badge-gold { display: inline-block; background: #f59e0b; color: #1e1b4b !important; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin: 5px 5px 0 0; }
 
-/* Zero-Overflow White Power BI Cards */
-.pbi-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 14px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); width: 100%; overflow: hidden; }
-.kpi-flex { display: flex; align-items: center; gap: 9px; width: 100%; overflow: hidden; }
-.kpi-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: #ffffff !important; flex-shrink: 0; }
-.kpi-txt-wrap { min-width: 0; flex: 1; overflow: hidden; }
-.kpi-title { font-size: 0.68rem; font-weight: 700; color: #64748b !important; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kpi-number { font-family: 'JetBrains Mono', monospace !important; font-size: clamp(0.86rem, 1.05vw, 1.12rem); font-weight: 800; color: #0f172a !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-hdr { font-size: 0.88rem; font-weight: 700; color: #1e293b !important; margin-bottom: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; word-wrap: break-word; }
-.q-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 4px; margin-top: 6px; width: 100%; overflow: hidden; }
-.q-box { font-size: 0.68rem; color: #475569; font-weight: 700; min-width: 0; overflow: hidden; }
-.q-box span { display: block; font-family: 'JetBrains Mono', monospace; font-size: clamp(0.64rem, 0.78vw, 0.74rem); color: #4c1d95; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Responsive Auto-Wrap 5-KPI Grid (Never Clips on Mobile) */
+.kpi-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; width: 100%; }
+.pbi-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); width: 100%; overflow: hidden; }
+.kpi-card-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); display: flex; align-items: center; gap: 10px; min-width: 0; }
+.kpi-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; color: #ffffff !important; flex-shrink: 0; }
+.kpi-txt-wrap { min-width: 0; flex: 1; }
+.kpi-title { font-size: 0.7rem; font-weight: 700; color: #64748b !important; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-number { font-family: 'JetBrains Mono', monospace !important; font-size: 1.08rem; font-weight: 800; color: #0f172a !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-hdr { font-size: 0.9rem; font-weight: 700; color: #1e293b !important; margin-bottom: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
+.q-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 6px; margin-top: 6px; }
+@media (min-width: 900px) { .q-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.q-box { font-size: 0.72rem; color: #475569; font-weight: 700; }
+.q-box span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #4c1d95; margin-top: 2px; }
 
-/* 3D Robot & Floating Mini Baby Helper Bot */
+/* 3D Robot & Floating Mini Baby Helper Bot (Positioned Above Manage App) */
 @keyframes floatBot { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 @keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(22deg); } }
-.vortex-card { background: linear-gradient(135deg, #3b0764 0%, #4c1d95 100%); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: #ffffff !important; overflow: hidden; }
+.vortex-card { background: linear-gradient(135deg, #3b0764 0%, #4c1d95 100%); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: #ffffff !important; }
 .bot-3d { width: 70px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatBot 3s ease-in-out infinite; flex-shrink: 0; }
 .bot-head { width: 58px; height: 42px; background: #ffffff; border-radius: 14px; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(56,189,248,0.6); }
 .bot-visor { width: 44px; height: 20px; background: #0f172a; border-radius: 8px; display: flex; align-items: center; justify-content: space-evenly; }
 .bot-eye { width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
 .bot-body { width: 36px; height: 15px; margin-top: 4px; background: #1e1b4b; border-radius: 8px; border: 1px solid #38bdf8; }
-.baby-bot { position: fixed; bottom: 16px; right: 16px; z-index: 9999; background: #4c1d95; border: 2px solid #fde047; border-radius: 999px; padding: 7px 14px; display: flex; align-items: center; gap: 7px; box-shadow: 0 8px 24px rgba(59,7,100,0.5); animation: floatBot 2.5s ease-in-out infinite; }
+.baby-bot { position: fixed; bottom: 58px; right: 16px; z-index: 9999; background: #4c1d95; border: 2px solid #fde047; border-radius: 999px; padding: 7px 14px; display: flex; align-items: center; gap: 7px; box-shadow: 0 8px 24px rgba(59,7,100,0.5); animation: floatBot 2.5s ease-in-out infinite; }
 .baby-wave { display: inline-block; animation: waveHand 1.4s ease-in-out infinite; }
 
-/* Pricing & Footer */
-.plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); overflow: hidden; }
+/* Pricing & Responsive Footer */
+.plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
 .plan-card.pro { border: 2px solid #5b21b6; background: #faf5ff; }
-.price-txt { font-family: 'JetBrains Mono', monospace !important; font-size: clamp(1.25rem, 1.7vw, 1.6rem); font-weight: 800; color: #5b21b6 !important; margin: 8px 0; white-space: nowrap; }
-.footer-bar { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; margin-top: 26px; margin-bottom: 42px; overflow: hidden; }
-.footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.price-txt { font-family: 'JetBrains Mono', monospace !important; font-size: 1.5rem; font-weight: 800; color: #5b21b6 !important; margin: 8px 0; }
+.footer-bar { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; margin-top: 26px; margin-bottom: 65px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px; }
 @media (max-width: 768px) {
-    .footer-grid { grid-template-columns: 1fr; }
-    .kpi-number { font-size: 1.05rem; }
     [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
 }
 </style>
@@ -157,12 +236,23 @@ def get_gemini_key():
     return str(st.session_state.get("manual_gemini_key", "")).strip()
 
 
+def get_razorpay_credentials():
+    """Supports RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET OR single RAZORPAY_API_KEY='key_id:key_secret'."""
+    kid = get_secret_val("RAZORPAY_KEY_ID")
+    ksec = get_secret_val("RAZORPAY_KEY_SECRET")
+    if kid and ksec:
+        return kid, ksec
+    combo = get_secret_val("RAZORPAY_API_KEY")
+    if ":" in combo:
+        parts = combo.split(":", 1)
+        return parts[0].strip(), parts[1].strip()
+    return "", ""
+
+
 def create_razorpay_payment_link(plan_name, amount_inr, customer_name):
-    """Creates a live Razorpay Payment Link via REST API if RAZORPAY_KEY_ID & SECRET are configured."""
-    key_id = get_secret_val("RAZORPAY_KEY_ID")
-    key_secret = get_secret_val("RAZORPAY_KEY_SECRET")
+    key_id, key_secret = get_razorpay_credentials()
     if not key_id or not key_secret:
-        return False, "Razorpay API keys not set in Secrets."
+        return False, "Razorpay API keys not configured in Streamlit Secrets."
 
     url = "https://api.razorpay.com/v1/payment_links"
     payload = {
@@ -497,33 +587,29 @@ with tab1:
                 label_visibility="collapsed",
             )
 
-        k1, k2, k3, k4, k5 = st.columns(5)
-        k1.markdown(
-            f'<div class="pbi-card"><div class="kpi-flex"><div class="kpi-icon" style="background:#5b21b6;">🧾</div>'
-            f'<div class="kpi-txt-wrap"><div class="kpi-title">Transactions</div><div class="kpi-number">{len(df):,}</div></div></div></div>',
-            unsafe_allow_html=True,
-        )
-
+        # Responsive 5-KPI Cards (Auto-Wrap on Mobile, Single Row on Desktop)
         m_list = metric_options[:4]
         colors_kpi = ["#0284c7", "#2563eb", "#ea580c", "#0d9488"]
         icons_kpi = ["⚖️", "📈", "🔥", "💰"]
-        cols_kpi = [k2, k3, k4, k5]
-        for idx, kcol in enumerate(cols_kpi):
+        kpi_cards_html = [
+            f'<div class="kpi-card-item"><div class="kpi-icon" style="background:#5b21b6;">🧾</div>'
+            f'<div class="kpi-txt-wrap"><div class="kpi-title">Transactions</div><div class="kpi-number">{len(df):,}</div></div></div>'
+        ]
+        for idx in range(4):
             if idx < len(m_list):
                 cname = m_list[idx]
                 cval = df[cname].sum()
                 prefix = "" if "order" in cname.lower() or "unit" in cname.lower() else "₹"
-                kcol.markdown(
-                    f'<div class="pbi-card"><div class="kpi-flex"><div class="kpi-icon" style="background:{colors_kpi[idx]};">{icons_kpi[idx]}</div>'
-                    f'<div class="kpi-txt-wrap"><div class="kpi-title">{cname}</div><div class="kpi-number">{prefix}{cval:,.0f}</div></div></div></div>',
-                    unsafe_allow_html=True,
+                kpi_cards_html.append(
+                    f'<div class="kpi-card-item"><div class="kpi-icon" style="background:{colors_kpi[idx]};">{icons_kpi[idx]}</div>'
+                    f'<div class="kpi-txt-wrap"><div class="kpi-title">{cname}</div><div class="kpi-number">{prefix}{cval:,.0f}</div></div></div>'
                 )
             else:
-                kcol.markdown(
-                    '<div class="pbi-card"><div class="kpi-flex"><div class="kpi-icon" style="background:#0d9488;">✅</div>'
-                    '<div class="kpi-txt-wrap"><div class="kpi-title">Accuracy</div><div class="kpi-number">99.9%</div></div></div></div>',
-                    unsafe_allow_html=True,
+                kpi_cards_html.append(
+                    '<div class="kpi-card-item"><div class="kpi-icon" style="background:#0d9488;">✅</div>'
+                    '<div class="kpi-txt-wrap"><div class="kpi-title">Accuracy</div><div class="kpi-number">99.9%</div></div></div>'
                 )
+        st.markdown(f'<div class="kpi-grid-5">{"".join(kpi_cards_html)}</div>', unsafe_allow_html=True)
 
         col_left, col_mid, col_right = st.columns([1.35, 0.72, 1.35], gap="medium")
 
@@ -540,13 +626,13 @@ with tab1:
                 m_df.columns = ["Month", selected_metric]
 
             if HAS_PLOTLY:
-                fig_m = px.bar(m_df, x="Month", y=selected_metric, text_auto=".2s", color_discrete_sequence=["#5b21b6"])
+                fig_m = px.bar(m_df, x="Month", y=selected_metric, text_auto=".2s", color_discrete_sequence=["#5b21b6"], template="plotly_white")
                 fig_m.update_traces(textposition="inside", textfont=dict(color="white", size=10))
                 fig_m.update_layout(
-                    height=220, margin=dict(l=6, r=6, t=6, b=6),
+                    height=225, margin=dict(l=8, r=8, t=8, b=8),
                     paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
-                    xaxis=dict(title="", showgrid=False, tickfont=dict(color="#334155", size=11)),
-                    yaxis=dict(title="", showticklabels=False, showgrid=True, gridcolor="#f1f5f9"),
+                    xaxis=dict(title="", showgrid=False, tickfont=dict(color="#1e293b", size=11)),
+                    yaxis=dict(title="", showticklabels=True, tickfont=dict(color="#64748b", size=10), showgrid=True, gridcolor="#f1f5f9"),
                 )
                 st.plotly_chart(fig_m, use_container_width=True, config={"displayModeBar": False})
             else:
@@ -572,10 +658,10 @@ with tab1:
             st.markdown(f'<div class="pbi-card"><div class="card-hdr">Total {selected_metric} by {reg_col}</div>', unsafe_allow_html=True)
             r_df = df.groupby(reg_col, as_index=False)[selected_metric].sum().sort_values(selected_metric, ascending=True).tail(7)
             if HAS_PLOTLY:
-                fig_r = px.bar(r_df, x=selected_metric, y=reg_col, orientation="h", text_auto=".2s", color_discrete_sequence=["#0ea5e9"])
+                fig_r = px.bar(r_df, x=selected_metric, y=reg_col, orientation="h", text_auto=".2s", color_discrete_sequence=["#0ea5e9"], template="plotly_white")
                 fig_r.update_traces(textposition="inside", textfont=dict(color="white", size=11))
                 fig_r.update_layout(
-                    height=235, margin=dict(l=6, r=6, t=6, b=6),
+                    height=240, margin=dict(l=8, r=8, t=8, b=8),
                     paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
                     xaxis=dict(title="", showticklabels=False, showgrid=False),
                     yaxis=dict(title="", tickfont=dict(color="#1e293b", size=11)),
@@ -591,7 +677,7 @@ with tab1:
                 f'<div class="pbi-card" style="text-align:center;padding:16px 8px;">'
                 f'<div style="font-size:0.78rem;font-weight:700;color:#475569;">Total Active Hubs</div>'
                 f'<div style="font-family:JetBrains Mono,monospace;font-size:1.85rem;font-weight:800;color:#4c1d95;line-height:1.15;margin:4px 0 8px 0;">{loc_count}</div>'
-                f'<div style="font-size:0.72rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:8px;">Order Fulfillment SLA<br>Shipping Interval Share</div>'
+                f'<div style="font-size:0.74rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:8px;">Order Fulfillment SLA<br>Shipping Interval Share</div>'
                 f'{ring_svg(37.3, "#5b21b6", "Within 2 Months")}'
                 f'{ring_svg(47.0, "#0ea5e9", "Within a Month")}'
                 f'{ring_svg(15.7, "#f59e0b", "Within a Week")}'
@@ -604,13 +690,13 @@ with tab1:
             st.markdown(f'<div class="pbi-card"><div class="card-hdr">Total {selected_metric} by {ch_col}</div>', unsafe_allow_html=True)
             ch_df = df.groupby(ch_col, as_index=False)[selected_metric].sum().sort_values(selected_metric, ascending=False).head(5)
             if HAS_PLOTLY:
-                fig_ch = px.area(ch_df, x=ch_col, y=selected_metric, markers=True, color_discrete_sequence=["#6d28d9"])
+                fig_ch = px.area(ch_df, x=ch_col, y=selected_metric, markers=True, color_discrete_sequence=["#6d28d9"], template="plotly_white")
                 fig_ch.update_traces(fillcolor="rgba(109,40,217,0.75)", line=dict(color="#4c1d95", width=3))
                 fig_ch.update_layout(
-                    height=205, margin=dict(l=10, r=10, t=8, b=8),
+                    height=210, margin=dict(l=10, r=10, t=8, b=8),
                     paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
-                    xaxis=dict(title="", tickfont=dict(color="#1e293b", size=11)),
-                    yaxis=dict(title="", showticklabels=False, showgrid=True, gridcolor="#f1f5f9"),
+                    xaxis=dict(title="", tickfont=dict(color="#1e293b", size=12)),
+                    yaxis=dict(title="", showticklabels=True, tickfont=dict(color="#64748b", size=10), showgrid=True, gridcolor="#f1f5f9"),
                 )
                 st.plotly_chart(fig_ch, use_container_width=True, config={"displayModeBar": False})
             else:
@@ -621,7 +707,7 @@ with tab1:
                 p_a = ch_df.iloc[0][selected_metric] / tot_ch * 100
                 p_b = ch_df.iloc[1][selected_metric] / tot_ch * 100
                 st.markdown(
-                    f'<div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:#4c1d95;padding:2px 6px;">'
+                    f'<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:#4c1d95;padding:4px 6px;">'
                     f'<span>{ch_df.iloc[0][ch_col]}: {p_a:.1f}%</span><span>{ch_df.iloc[1][ch_col]}: {p_b:.1f}%</span></div>',
                     unsafe_allow_html=True,
                 )
@@ -634,9 +720,10 @@ with tab1:
                 fig_tree = px.treemap(
                     t_df, path=[cat_col], values=selected_metric, color=cat_col,
                     color_discrete_sequence=["#475569", "#3b82f6", "#5b21b6", "#1e3a8a", "#92400e", "#0284c7", "#ea580c", "#0d9488", "#9333ea"],
+                    template="plotly_white",
                 )
-                fig_tree.update_traces(textinfo="label+value", textfont=dict(color="white", size=11))
-                fig_tree.update_layout(height=260, margin=dict(l=4, r=4, t=4, b=4), paper_bgcolor="#ffffff")
+                fig_tree.update_traces(textinfo="label+value", textfont=dict(color="white", size=12))
+                fig_tree.update_layout(height=265, margin=dict(l=4, r=4, t=4, b=4), paper_bgcolor="#ffffff")
                 st.plotly_chart(fig_tree, use_container_width=True, config={"displayModeBar": False})
             else:
                 st.dataframe(t_df, use_container_width=True, hide_index=True)
@@ -717,11 +804,12 @@ with tab4:
     st.subheader("💳 Subscription Plans & Razorpay Checkout")
     st.info(f"Active Account: **{uinfo['name']}** | Plan: **{uinfo['plan']}** | Credits: **{uinfo['credits']}**")
 
-    rzp_ready = bool(get_secret_val("RAZORPAY_KEY_ID") and get_secret_val("RAZORPAY_KEY_SECRET"))
+    rzp_id, rzp_sec = get_razorpay_credentials()
+    rzp_ready = bool(rzp_id and rzp_sec)
     if rzp_ready:
         st.success("🟢 Razorpay Live/Test API Gateway Connected")
     else:
-        st.caption("ℹ️ Razorpay Gateway Mode: Add `RAZORPAY_KEY_ID` & `RAZORPAY_KEY_SECRET` (or `RAZORPAY_LINK_PRO`) in Streamlit Secrets to accept live UPI/Card payments.")
+        st.info("ℹ️ **How to Connect Razorpay:** Open Streamlit Cloud → **Manage app → Settings → Secrets** and add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (just like `GEMINI_API_KEY`).")
 
     plans_cfg = [
         ("Starter Pack", 499, 100, "RAZORPAY_LINK_STARTER", False, "✅ 100 AI Queries<br>✅ CSV/Excel Upload<br>✅ Executive BI Dashboard"),
@@ -734,16 +822,16 @@ with tab4:
         with p_cols[idx]:
             card_cls = "plan-card pro" if is_pro else "plan-card"
             badge_html = '<span style="color:#5b21b6;font-size:0.74rem;font-weight:800;">★ MOST POPULAR</span>' if is_pro else '<span style="font-size:0.74rem;color:#64748b;font-weight:700;">BUSINESS TIER</span>'
-            st.markdown(f'<div class="{card_cls}">{badge_html}<h4>{p_title}</h4><div class="price-txt">₹{p_amt:,} / mo</div><p style="font-size:0.86rem;">{p_desc}</p></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="{card_cls}">{badge_html}<h4>{p_title}</h4><div class="price-txt">₹{p_amt:,} / mo</div><p style="font-size:0.86rem;color:#334155;">{p_desc}</p></div>', unsafe_allow_html=True)
 
             static_link = get_secret_val(link_secret)
             if static_link:
                 st.link_button(f"💳 Pay ₹{p_amt:,} via Razorpay", static_link, use_container_width=True)
             elif rzp_ready:
-                if st.button(f"💳 Generate Razorpay Link (₹{p_amt:,})", key=f"rzp_btn_{idx}", type="primary" if is_pro else "secondary", use_container_width=True):
+                if st.button(f"💳 Pay ₹{p_amt:,} via Razorpay", key=f"rzp_btn_{idx}", type="primary" if is_pro else "secondary", use_container_width=True):
                     ok_rzp, res_rzp = create_razorpay_payment_link(p_title, p_amt, uinfo["name"])
                     if ok_rzp and res_rzp:
-                        st.markdown(f"👉 **[Complete Payment on Razorpay (₹{p_amt:,})]({res_rzp})**")
+                        st.markdown(f"👉 **[Open Razorpay Checkout (₹{p_amt:,})]({res_rzp})**")
                     else:
                         st.error(f"Razorpay API Error: {res_rzp}")
             else:
