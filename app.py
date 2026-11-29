@@ -70,6 +70,61 @@ def ring_svg(pct, color, label):
     )
 
 
+def clean_bar_chart_html(df_grp, x_col, y_col, bar_color="#5b21b6", horizontal=False):
+    """Pure White Crisp Power BI Chart (Zero dark-theme issues)."""
+    if df_grp.empty:
+        return "<div style='color:#64748b;font-size:0.85rem;'>No records for current filter.</div>"
+    max_v = float(df_grp[y_col].max()) or 1.0
+    if horizontal:
+        rows_html = []
+        for _, row in df_grp.iterrows():
+            lbl = str(row[x_col])
+            val = float(row[y_col])
+            pct = max(4, min(100, (val / max_v) * 100))
+            rows_html.append(
+                f'<div style="margin-bottom:8px;">'
+                f'<div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:700;color:#1e293b;margin-bottom:2px;">'
+                f'<span>{lbl}</span><span style="font-family:JetBrains Mono,monospace;color:#0f172a;">₹{val:,.0f}</span></div>'
+                f'<div style="width:100%;background:#f1f5f9;border-radius:6px;height:14px;overflow:hidden;">'
+                f'<div style="width:{pct:.1f}%;background:{bar_color};height:100%;border-radius:6px;"></div></div></div>'
+            )
+        return "".join(rows_html)
+    else:
+        cols_html = []
+        for _, row in df_grp.iterrows():
+            lbl = str(row[x_col])[:4]
+            val = float(row[y_col])
+            pct = max(8, min(100, (val / max_v) * 100))
+            short_v = f"{val/1e6:.1f}M" if val >= 1e6 else (f"{val/1e3:.0f}K" if val >= 1e3 else f"{val:.0f}")
+            cols_html.append(
+                f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;">'
+                f'<div style="font-size:0.62rem;font-weight:700;color:#475569;margin-bottom:3px;">{short_v}</div>'
+                f'<div style="width:100%;height:135px;background:#f8fafc;border-radius:6px;display:flex;align-items:flex-end;padding:2px;">'
+                f'<div style="width:100%;height:{pct:.1f}%;background:{bar_color};border-radius:4px;"></div></div>'
+                f'<div style="font-size:0.68rem;font-weight:700;color:#1e293b;margin-top:4px;">{lbl}</div></div>'
+            )
+        return f'<div style="display:flex;gap:5px;align-items:flex-end;padding-top:6px;">{"".join(cols_html)}</div>'
+
+
+def clean_treemap_html(df_grp, cat_col, val_col):
+    """Crisp Multi-Color Category Grid (Never black)."""
+    palette = ["#475569", "#2563eb", "#5b21b6", "#0284c7", "#b45309", "#0d9488", "#ea580c", "#4338ca", "#9333ea"]
+    tot = float(df_grp[val_col].sum()) or 1.0
+    boxes = []
+    for idx, (_, row) in enumerate(df_grp.iterrows()):
+        bg = palette[idx % len(palette)]
+        name = str(row[cat_col])
+        val = float(row[val_col])
+        share = (val / tot) * 100
+        boxes.append(
+            f'<div style="background:{bg};color:#ffffff;border-radius:10px;padding:10px 12px;">'
+            f'<div style="font-size:0.78rem;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{name}</div>'
+            f'<div style="font-family:JetBrains Mono,monospace;font-size:0.86rem;font-weight:800;color:#ffffff;margin-top:2px;">₹{val:,.0f}</div>'
+            f'<div style="font-size:0.68rem;color:rgba(255,255,255,0.85);">{share:.1f}% share</div></div>'
+        )
+    return f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;">{"".join(boxes)}</div>'
+
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
@@ -77,7 +132,29 @@ st.markdown("""
 html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: #f3f5f9 !important; color: #0f172a !important; }
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #f3f5f9 !important; }
 
-/* Force High-Contrast Light Mode on ALL Main Buttons, Tabs, Inputs & Alerts */
+/* Force Dark Crisp Text on ALL Main Area Labels, Radio Options & Markdown */
+[data-testid="stMain"] label,
+[data-testid="stMain"] label *,
+[data-testid="stMain"] [data-testid="stWidgetLabel"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"] *,
+[data-testid="stMain"] [role="radiogroup"] label,
+[data-testid="stMain"] [role="radiogroup"] label *,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] * {
+    color: #0f172a !important;
+}
+
+/* Keep White Text Inside Purple Hero & VORTEX Cards */
+.hero-purple, .hero-purple *,
+.vortex-card, .vortex-card *,
+.baby-bot, .baby-bot * {
+    color: #ffffff !important;
+}
+.hero-purple .badge-gold { color: #1e1b4b !important; }
+.vortex-card .vortex-tag { color: #fde047 !important; }
+
+/* Main Area Buttons */
 [data-testid="stMain"] .stButton > button,
 [data-testid="stMain"] [data-testid="stDownloadButton"] > button,
 [data-testid="stMain"] [data-testid="stLinkButton"] > a {
@@ -102,31 +179,37 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
     color: #ffffff !important;
 }
 
-/* Tabs Styling - No Black Strip */
+/* Tabs Bar - Complete Light Override (No Black Strip) */
+[data-testid="stTabs"],
+[data-testid="stTabs"] > div,
 [data-baseweb="tab-list"] {
     background-color: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
     border-radius: 12px !important;
-    padding: 4px 8px !important;
+}
+[data-baseweb="tab-list"] {
+    border: 1px solid #e2e8f0 !important;
+    padding: 5px 8px !important;
     gap: 6px !important;
 }
 [data-baseweb="tab"] {
-    background-color: transparent !important;
-    color: #334155 !important;
-    font-weight: 700 !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
     border-radius: 8px !important;
+    padding: 6px 12px !important;
+    font-weight: 700 !important;
 }
-[data-baseweb="tab"] * {
+[data-baseweb="tab"], [data-baseweb="tab"] * {
     color: #334155 !important;
 }
 [aria-selected="true"][data-baseweb="tab"] {
     background-color: #ede9fe !important;
+    border-color: #7c3aed !important;
 }
-[aria-selected="true"][data-baseweb="tab"] * {
+[aria-selected="true"][data-baseweb="tab"], [aria-selected="true"][data-baseweb="tab"] * {
     color: #4c1d95 !important;
 }
 
-/* Main Area Inputs, Textarea & Alerts */
+/* Main Area Inputs, Textarea & Alerts (Info, Error, Success, Warning) */
 [data-testid="stMain"] input,
 [data-testid="stMain"] textarea,
 [data-testid="stMain"] [data-baseweb="input"] > div,
@@ -137,12 +220,16 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
     border: 1px solid #cbd5e1 !important;
     border-radius: 10px !important;
 }
-[data-testid="stMain"] [data-testid="stAlert"] {
+[data-testid="stMain"] [data-testid="stAlert"],
+[data-testid="stMain"] [data-testid="stAlert"] > div,
+[data-testid="stMain"] [role="alert"] {
     background-color: #eef2ff !important;
-    border: 1px solid #c7d2fe !important;
+    color: #1e1b4b !important;
+    border: 1px solid #a5b4fc !important;
     border-radius: 12px !important;
 }
-[data-testid="stMain"] [data-testid="stAlert"] * {
+[data-testid="stMain"] [data-testid="stAlert"] *,
+[data-testid="stMain"] [role="alert"] * {
     color: #1e1b4b !important;
 }
 [data-testid="stMain"] [data-testid="stExpander"] {
@@ -173,13 +260,12 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
 [data-testid="stSidebar"] [data-testid="stExpander"] summary, [data-testid="stSidebar"] [data-testid="stExpander"] summary * { color: #ffffff !important; }
 
 /* Hero & Badges */
-.hero-purple { background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 55%, #312e81 100%); border-radius: 16px; padding: 18px 22px; margin-bottom: 14px; color: #ffffff !important; box-shadow: 0 8px 24px rgba(76,29,149,0.22); overflow: hidden; }
-.hero-purple h2, .hero-purple p, .hero-purple div { color: #ffffff !important; word-wrap: break-word; }
+.hero-purple { background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 55%, #312e81 100%); border-radius: 16px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(76,29,149,0.22); overflow: hidden; }
 .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.badge-light { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #ffffff !important; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 5px 5px 0 0; }
-.badge-gold { display: inline-block; background: #f59e0b; color: #1e1b4b !important; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin: 5px 5px 0 0; }
+.badge-light { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 5px 5px 0 0; }
+.badge-gold { display: inline-block; background: #f59e0b; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin: 5px 5px 0 0; }
 
-/* Responsive Auto-Wrap 5-KPI Grid (Never Clips on Mobile) */
+/* Responsive Auto-Wrap 5-KPI Grid */
 .kpi-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; width: 100%; }
 .pbi-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); width: 100%; overflow: hidden; }
 .kpi-card-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -188,15 +274,15 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
 .kpi-title { font-size: 0.7rem; font-weight: 700; color: #64748b !important; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi-number { font-family: 'JetBrains Mono', monospace !important; font-size: 1.08rem; font-weight: 800; color: #0f172a !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-hdr { font-size: 0.9rem; font-weight: 700; color: #1e293b !important; margin-bottom: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
-.q-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 6px; margin-top: 6px; }
+.q-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 6px; margin-top: 8px; }
 @media (min-width: 900px) { .q-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .q-box { font-size: 0.72rem; color: #475569; font-weight: 700; }
 .q-box span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #4c1d95; margin-top: 2px; }
 
-/* 3D Robot & Floating Mini Baby Helper Bot (Positioned Above Manage App) */
+/* 3D Robot & Floating Mini Baby Helper Bot */
 @keyframes floatBot { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 @keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(22deg); } }
-.vortex-card { background: linear-gradient(135deg, #3b0764 0%, #4c1d95 100%); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: #ffffff !important; }
+.vortex-card { background: linear-gradient(135deg, #3b0764 0%, #4c1d95 100%); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .bot-3d { width: 70px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatBot 3s ease-in-out infinite; flex-shrink: 0; }
 .bot-head { width: 58px; height: 42px; background: #ffffff; border-radius: 14px; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(56,189,248,0.6); }
 .bot-visor { width: 44px; height: 20px; background: #0f172a; border-radius: 8px; display: flex; align-items: center; justify-content: space-evenly; }
@@ -215,7 +301,7 @@ html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-seri
     [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
 }
 </style>
-<div class="baby-bot"><span>🤖</span><span class="baby-wave">👋</span><span style="font-size:0.76rem;font-weight:700;color:#ffffff;">Mini AI Bot Online</span></div>
+<div class="baby-bot"><span>🤖</span><span class="baby-wave">👋</span><span style="font-size:0.76rem;font-weight:700;">Mini AI Bot Online</span></div>
 """, unsafe_allow_html=True)
 
 
@@ -237,7 +323,6 @@ def get_gemini_key():
 
 
 def get_razorpay_credentials():
-    """Supports RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET OR single RAZORPAY_API_KEY='key_id:key_secret'."""
     kid = get_secret_val("RAZORPAY_KEY_ID")
     ksec = get_secret_val("RAZORPAY_KEY_SECRET")
     if kid and ksec:
@@ -381,19 +466,16 @@ if st.session_state.current_user is None:
         with t_in:
             u_login = st.text_input("Workspace Username", value="demo", key="u_in")
             p_login = st.text_input("Password", type="password", value="demo123", key="p_in")
-            b1, b2 = st.columns(2)
-            with b1:
-                if st.button("Sign In", type="primary", use_container_width=True):
-                    rec = st.session_state.users_db.get(u_login.strip().lower())
-                    if rec and rec["pw"] == hashlib.sha256(p_login.encode()).hexdigest():
-                        st.session_state.current_user = u_login.strip().lower()
-                        st.rerun()
-                    else:
-                        st.error("Invalid username or password.")
-            with b2:
-                if st.button("⚡ Launch Instant Demo", use_container_width=True):
-                    st.session_state.current_user = "demo"
+            if st.button("🔑 Sign In to Workspace", type="primary", use_container_width=True):
+                rec = st.session_state.users_db.get(u_login.strip().lower())
+                if rec and rec["pw"] == hashlib.sha256(p_login.encode()).hexdigest():
+                    st.session_state.current_user = u_login.strip().lower()
                     st.rerun()
+                else:
+                    st.error("Invalid username or password. Use 'demo' / 'demo123' or launch Instant Demo below.")
+            if st.button("⚡ Launch Instant Demo", use_container_width=True):
+                st.session_state.current_user = "demo"
+                st.rerun()
         with t_up:
             r_name = st.text_input("Full Name or Company", key="r_name")
             r_user = st.text_input("Choose Username", key="r_user")
@@ -587,7 +669,7 @@ with tab1:
                 label_visibility="collapsed",
             )
 
-        # Responsive 5-KPI Cards (Auto-Wrap on Mobile, Single Row on Desktop)
+        # Responsive 5-KPI Cards
         m_list = metric_options[:4]
         colors_kpi = ["#0284c7", "#2563eb", "#ea580c", "#0d9488"]
         icons_kpi = ["⚖️", "📈", "🔥", "💰"]
@@ -634,9 +716,9 @@ with tab1:
                     xaxis=dict(title="", showgrid=False, tickfont=dict(color="#1e293b", size=11)),
                     yaxis=dict(title="", showticklabels=True, tickfont=dict(color="#64748b", size=10), showgrid=True, gridcolor="#f1f5f9"),
                 )
-                st.plotly_chart(fig_m, use_container_width=True, config={"displayModeBar": False})
+                st.plotly_chart(fig_m, use_container_width=True, theme=None, config={"displayModeBar": False})
             else:
-                st.bar_chart(m_df.set_index("Month")[selected_metric], color="#5b21b6", height=200)
+                st.markdown(clean_bar_chart_html(m_df, "Month", selected_metric, "#5b21b6", horizontal=False), unsafe_allow_html=True)
 
             if "Quarter" in df.columns:
                 q_sums = df.groupby("Quarter")[selected_metric].sum().to_dict()
@@ -666,9 +748,10 @@ with tab1:
                     xaxis=dict(title="", showticklabels=False, showgrid=False),
                     yaxis=dict(title="", tickfont=dict(color="#1e293b", size=11)),
                 )
-                st.plotly_chart(fig_r, use_container_width=True, config={"displayModeBar": False})
+                st.plotly_chart(fig_r, use_container_width=True, theme=None, config={"displayModeBar": False})
             else:
-                st.bar_chart(r_df.set_index(reg_col)[selected_metric], color="#0ea5e9", height=220)
+                r_desc = r_df.sort_values(selected_metric, ascending=False)
+                st.markdown(clean_bar_chart_html(r_desc, reg_col, selected_metric, "#0ea5e9", horizontal=True), unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
         with col_mid:
@@ -698,16 +781,16 @@ with tab1:
                     xaxis=dict(title="", tickfont=dict(color="#1e293b", size=12)),
                     yaxis=dict(title="", showticklabels=True, tickfont=dict(color="#64748b", size=10), showgrid=True, gridcolor="#f1f5f9"),
                 )
-                st.plotly_chart(fig_ch, use_container_width=True, config={"displayModeBar": False})
+                st.plotly_chart(fig_ch, use_container_width=True, theme=None, config={"displayModeBar": False})
             else:
-                st.area_chart(ch_df.set_index(ch_col)[selected_metric], color="#6d28d9", height=190)
+                st.markdown(clean_bar_chart_html(ch_df, ch_col, selected_metric, "#6d28d9", horizontal=True), unsafe_allow_html=True)
 
             tot_ch = ch_df[selected_metric].sum()
             if len(ch_df) >= 2 and tot_ch > 0:
                 p_a = ch_df.iloc[0][selected_metric] / tot_ch * 100
                 p_b = ch_df.iloc[1][selected_metric] / tot_ch * 100
                 st.markdown(
-                    f'<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:#4c1d95;padding:4px 6px;">'
+                    f'<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:#4c1d95;padding:6px 4px 0 4px;">'
                     f'<span>{ch_df.iloc[0][ch_col]}: {p_a:.1f}%</span><span>{ch_df.iloc[1][ch_col]}: {p_b:.1f}%</span></div>',
                     unsafe_allow_html=True,
                 )
@@ -724,9 +807,9 @@ with tab1:
                 )
                 fig_tree.update_traces(textinfo="label+value", textfont=dict(color="white", size=12))
                 fig_tree.update_layout(height=265, margin=dict(l=4, r=4, t=4, b=4), paper_bgcolor="#ffffff")
-                st.plotly_chart(fig_tree, use_container_width=True, config={"displayModeBar": False})
+                st.plotly_chart(fig_tree, use_container_width=True, theme=None, config={"displayModeBar": False})
             else:
-                st.dataframe(t_df, use_container_width=True, hide_index=True)
+                st.markdown(clean_treemap_html(t_df, cat_col, selected_metric), unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
 # ==========================================
@@ -737,9 +820,9 @@ with tab2:
 <div class="vortex-card">
 <div class="bot-3d"><div class="bot-head"><div class="bot-visor"><div class="bot-eye"></div><div class="bot-eye"></div></div></div><div class="bot-body"></div></div>
 <div style="min-width:0;flex:1;">
-<div style="font-size:0.75rem;font-weight:700;color:#fde047;">● AUTONOMOUS NEURAL CORE ONLINE</div>
-<h3 style="margin:4px 0;color:#ffffff;">VORTEX-3D Autonomous Financial Analyst</h3>
-<p style="margin:0;font-size:0.86rem;color:#e9d5ff;">Scanning <strong>{len(df):,} rows</strong> across <strong>{len(df.columns)} columns</strong> (1 Query = 1 Credit).</p>
+<div class="vortex-tag" style="font-size:0.75rem;font-weight:700;">● AUTONOMOUS NEURAL CORE ONLINE</div>
+<h3 style="margin:4px 0;">VORTEX-3D Autonomous Financial Analyst</h3>
+<p style="margin:0;font-size:0.86rem;opacity:0.92;">Scanning <strong>{len(df):,} rows</strong> across <strong>{len(df.columns)} columns</strong> (1 Query = 1 Credit).</p>
 </div>
 </div>
 """, unsafe_allow_html=True)
@@ -802,14 +885,14 @@ with tab3:
 # ==========================================
 with tab4:
     st.subheader("💳 Subscription Plans & Razorpay Checkout")
-    st.info(f"Active Account: **{uinfo['name']}** | Plan: **{uinfo['plan']}** | Credits: **{uinfo['credits']}**")
+    st.info(f"Active Account: **{uinfo['name']}** | Plan: **{uinfo['plan']}** | Remaining Credits: **{uinfo['credits']}**")
 
     rzp_id, rzp_sec = get_razorpay_credentials()
     rzp_ready = bool(rzp_id and rzp_sec)
     if rzp_ready:
         st.success("🟢 Razorpay Live/Test API Gateway Connected")
     else:
-        st.info("ℹ️ **How to Connect Razorpay:** Open Streamlit Cloud → **Manage app → Settings → Secrets** and add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (just like `GEMINI_API_KEY`).")
+        st.info("ℹ️ **Razorpay Setup:** Open Streamlit Cloud → **Manage app → Settings → Secrets** and add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (just like `GEMINI_API_KEY`).")
 
     plans_cfg = [
         ("Starter Pack", 499, 100, "RAZORPAY_LINK_STARTER", False, "✅ 100 AI Queries<br>✅ CSV/Excel Upload<br>✅ Executive BI Dashboard"),
