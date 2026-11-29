@@ -28,66 +28,65 @@ st.set_page_config(
 
 
 def logo_svg(size=58):
-    return f"""
-    <svg width="{size}" height="{size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(56,189,248,0.45));">
-      <defs>
-        <linearGradient id="gBg" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1E1B4B"/>
-          <stop offset="100%" stop-color="#0F172A"/>
-        </linearGradient>
-        <linearGradient id="gBd" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#38BDF8"/>
-          <stop offset="100%" stop-color="#F59E0B"/>
-        </linearGradient>
-      </defs>
-      <rect x="3" y="3" width="74" height="74" rx="20" fill="url(#gBg)" stroke="url(#gBd)" stroke-width="2.5"/>
-      <line x1="16" y1="60" x2="64" y2="60" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>
-      <rect x="19" y="42" width="8" height="17" rx="3" fill="#00F2FE" opacity="0.85"/>
-      <rect x="31" y="33" width="8" height="26" rx="3" fill="#38BDF8"/>
-      <rect x="43" y="25" width="8" height="34" rx="3" fill="#818CF8"/>
-      <rect x="55" y="18" width="8" height="41" rx="3" fill="#F59E0B"/>
-      <path d="M17 40 L29 31 L37 35 L47 22 L59 15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="59" cy="15" r="4" fill="#00F2FE" stroke="#FFFFFF" stroke-width="1.5"/>
-    </svg>
-    """
+    return (
+        f'<svg width="{size}" height="{size}" viewBox="0 0 80 80" fill="none" '
+        f'xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(56,189,248,0.45));">'
+        f'<defs>'
+        f'<linearGradient id="gBg" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#0F172A"/>'
+        f'</linearGradient>'
+        f'<linearGradient id="gBd" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#F59E0B"/>'
+        f'</linearGradient>'
+        f'</defs>'
+        f'<rect x="3" y="3" width="74" height="74" rx="20" fill="url(#gBg)" stroke="url(#gBd)" stroke-width="2.5"/>'
+        f'<line x1="16" y1="60" x2="64" y2="60" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>'
+        f'<rect x="19" y="42" width="8" height="17" rx="3" fill="#00F2FE" opacity="0.85"/>'
+        f'<rect x="31" y="33" width="8" height="26" rx="3" fill="#38BDF8"/>'
+        f'<rect x="43" y="25" width="8" height="34" rx="3" fill="#818CF8"/>'
+        f'<rect x="55" y="18" width="8" height="41" rx="3" fill="#F59E0B"/>'
+        f'<path d="M17 40 L29 31 L37 35 L47 22 L59 15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="59" cy="15" r="4" fill="#00F2FE" stroke="#FFFFFF" stroke-width="1.5"/>'
+        f'</svg>'
+    )
 
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
-    html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: #090d16 !important; color: #f8fafc !important; }
-    [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #090d16 !important; }
-    [data-testid="stSidebar"] { background: #0d1323 !important; border-right: 1px solid #1e293b !important; }
-    h1, h2, h3, h4, h5, h6 { color: #ffffff !important; font-weight: 700 !important; }
-    p, label, span { color: #cbd5e1; }
-    .hero-box { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%); border: 1px solid #4338ca; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
-    .brand-flex { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-    .pill-blue { display: inline-block; background: rgba(15,23,42,0.85); border: 1px solid #38bdf8; color: #38bdf8 !important; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; margin: 6px 6px 0 0; }
-    .pill-gold { display: inline-block; background: rgba(15,23,42,0.85); border: 1px solid #f59e0b; color: #fbbf24 !important; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin: 6px 6px 0 0; }
-    .cap-card { background: #111827; border: 1px solid #1f2937; border-left: 3px solid #38bdf8; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-    .kpi-box { background: #111827; border: 1px solid #1f2937; border-top: 3px solid #38bdf8; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
-    .kpi-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8 !important; margin-bottom: 6px; }
-    .kpi-val { font-family: 'JetBrains Mono', monospace !important; font-size: 1.4rem; font-weight: 700; color: #ffffff !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    @keyframes floatBot { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(22deg); } }
-    .vortex-box { background: radial-gradient(circle at 20% 50%, #1e1b4b 0%, #0f172a 75%); border: 1px solid #4f46e5; border-radius: 16px; padding: 18px 22px; margin-bottom: 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .bot-3d { width: 78px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatBot 3s ease-in-out infinite; flex-shrink: 0; }
-    .bot-head { width: 66px; height: 46px; background: linear-gradient(145deg, #f8fafc, #94a3b8); border-radius: 16px; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(56,189,248,0.5); }
-    .bot-visor { width: 50px; height: 24px; background: #090d16; border-radius: 8px; display: flex; align-items: center; justify-content: space-evenly; }
-    .bot-eye { width: 10px; height: 10px; background: #00f2fe; border-radius: 50%; box-shadow: 0 0 8px #00f2fe; }
-    .bot-body { width: 42px; height: 18px; margin-top: 4px; background: #1e293b; border-radius: 8px; border: 1px solid #38bdf8; }
-    .baby-bot { position: fixed; bottom: 18px; right: 18px; z-index: 9999; background: #1e1b4b; border: 1.5px solid #38bdf8; border-radius: 999px; padding: 7px 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); animation: floatBot 2.5s ease-in-out infinite; }
-    .baby-wave { display: inline-block; animation: waveHand 1.4s ease-in-out infinite; }
-    .plan-box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; margin-bottom: 12px; }
-    .plan-box.pro { border: 2px solid #6366f1; background: #161436; }
-    .price-num { font-family: 'JetBrains Mono', monospace !important; font-size: 1.75rem; font-weight: 800; color: #38bdf8 !important; margin: 10px 0; white-space: nowrap; }
-    .footer-wrap { background: #0d1322; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; margin-top: 28px; margin-bottom: 42px; }
-    .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 768px) {
-        .footer-cols { grid-template-columns: 1fr; }
-        .kpi-val { font-size: 1.2rem; }
-        [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
-    }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: #090d16 !important; color: #f8fafc !important; }
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #090d16 !important; }
+[data-testid="stSidebar"] { background: #0d1323 !important; border-right: 1px solid #1e293b !important; }
+h1, h2, h3, h4, h5, h6 { color: #ffffff !important; font-weight: 700 !important; }
+p, label, span { color: #cbd5e1; }
+.hero-box { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%); border: 1px solid #4338ca; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
+.brand-flex { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.pill-blue { display: inline-block; background: rgba(15,23,42,0.85); border: 1px solid #38bdf8; color: #38bdf8 !important; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; margin: 6px 6px 0 0; }
+.pill-gold { display: inline-block; background: rgba(15,23,42,0.85); border: 1px solid #f59e0b; color: #fbbf24 !important; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin: 6px 6px 0 0; }
+.cap-card { background: #111827; border: 1px solid #1f2937; border-left: 3px solid #38bdf8; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.kpi-box { background: #111827; border: 1px solid #1f2937; border-top: 3px solid #38bdf8; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.kpi-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8 !important; margin-bottom: 6px; }
+.kpi-val { font-family: 'JetBrains Mono', monospace !important; font-size: 1.4rem; font-weight: 700; color: #ffffff !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes floatBot { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+@keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(22deg); } }
+.vortex-box { background: radial-gradient(circle at 20% 50%, #1e1b4b 0%, #0f172a 75%); border: 1px solid #4f46e5; border-radius: 16px; padding: 18px 22px; margin-bottom: 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bot-3d { width: 78px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatBot 3s ease-in-out infinite; flex-shrink: 0; }
+.bot-head { width: 66px; height: 46px; background: linear-gradient(145deg, #f8fafc, #94a3b8); border-radius: 16px; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(56,189,248,0.5); }
+.bot-visor { width: 50px; height: 24px; background: #090d16; border-radius: 8px; display: flex; align-items: center; justify-content: space-evenly; }
+.bot-eye { width: 10px; height: 10px; background: #00f2fe; border-radius: 50%; box-shadow: 0 0 8px #00f2fe; }
+.bot-body { width: 42px; height: 18px; margin-top: 4px; background: #1e293b; border-radius: 8px; border: 1px solid #38bdf8; }
+.baby-bot { position: fixed; bottom: 18px; right: 18px; z-index: 9999; background: #1e1b4b; border: 1.5px solid #38bdf8; border-radius: 999px; padding: 7px 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); animation: floatBot 2.5s ease-in-out infinite; }
+.baby-wave { display: inline-block; animation: waveHand 1.4s ease-in-out infinite; }
+.plan-box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 20px; margin-bottom: 12px; }
+.plan-box.pro { border: 2px solid #6366f1; background: #161436; }
+.price-num { font-family: 'JetBrains Mono', monospace !important; font-size: 1.75rem; font-weight: 800; color: #38bdf8 !important; margin: 10px 0; white-space: nowrap; }
+.footer-wrap { background: #0d1322; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; margin-top: 28px; margin-bottom: 42px; }
+.footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 768px) {
+    .footer-cols { grid-template-columns: 1fr; }
+    .kpi-val { font-size: 1.2rem; }
+    [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
+}
 </style>
 <div class="baby-bot"><span>🤖</span><span class="baby-wave">👋</span><span style="font-size:0.78rem;font-weight:700;color:#fff;">AI Helper Online</span></div>
 """, unsafe_allow_html=True)
@@ -135,29 +134,29 @@ if "current_user" not in st.session_state:
 # ==========================================
 if st.session_state.current_user is None:
     st.markdown(f"""
-    <div class="hero-box">
-        <div class="brand-flex">
-            {logo_svg(64)}
-            <div>
-                <div style="font-size:1.65rem;font-weight:800;color:#fff;">QueryPulse AI</div>
-                <span class="pill-blue">● FINANCIAL INTELLIGENCE SUITE</span>
-                <span class="pill-gold">★ AUTONOMOUS BI & AI ANALYST</span>
-            </div>
-        </div>
-        <h2 style="margin:14px 0 6px 0;">Transform Raw Spreadsheets into Executive Financial Decisions</h2>
-        <p style="margin:0;color:#c7d2fe;">Upload CSV or Excel files to generate instant BI dashboards, run VORTEX-3D AI profit diagnostics, and export clean Excel reports with zero-retention RAM security.</p>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="hero-box">
+<div class="brand-flex">
+{logo_svg(64)}
+<div>
+<div style="font-size:1.65rem;font-weight:800;color:#fff;">QueryPulse AI</div>
+<span class="pill-blue">● FINANCIAL INTELLIGENCE SUITE</span>
+<span class="pill-gold">★ AUTONOMOUS BI & AI ANALYST</span>
+</div>
+</div>
+<h2 style="margin:14px 0 6px 0;">Transform Raw Spreadsheets into Executive Financial Decisions</h2>
+<p style="margin:0;color:#c7d2fe;">Upload CSV or Excel files to generate instant BI dashboards, run VORTEX-3D AI profit diagnostics, and export clean Excel reports with zero-retention RAM security.</p>
+</div>
+""", unsafe_allow_html=True)
 
     c_left, c_right = st.columns([1.2, 1.0], gap="large")
     with c_left:
         st.subheader("🚀 Platform Capabilities")
         st.markdown("""
-        <div class="cap-card"><strong>📊 Instant Executive BI Dashboards</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Auto-generate KPI cards, revenue breakdowns, and multi-column filters from CSV/Excel files up to 200MB.</span></div>
-        <div class="cap-card"><strong>🤖 VORTEX-3D Autonomous AI Analyst</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Ask plain-English questions to detect margin leaks, loss-making SKUs, and growth opportunities.</span></div>
-        <div class="cap-card"><strong>📋 One-Click Excel & CSV Export</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Filter thousands of records in real time and download formatted .XLSX or .CSV reports.</span></div>
-        <div class="cap-card"><strong>🛡️ Zero-Retention Ephemeral RAM Security</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Your spreadsheets run strictly in volatile session memory and are never saved on disk.</span></div>
-        """, unsafe_allow_html=True)
+<div class="cap-card"><strong>📊 Instant Executive BI Dashboards</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Auto-generate KPI cards, revenue breakdowns, and multi-column filters from CSV/Excel files up to 200MB.</span></div>
+<div class="cap-card"><strong>🤖 VORTEX-3D Autonomous AI Analyst</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Ask plain-English questions to detect margin leaks, loss-making SKUs, and growth opportunities.</span></div>
+<div class="cap-card"><strong>📋 One-Click Excel & CSV Export</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Filter thousands of records in real time and download formatted .XLSX or .CSV reports.</span></div>
+<div class="cap-card"><strong>🛡️ Zero-Retention Ephemeral RAM Security</strong><br><span style="font-size:0.84rem;color:#94a3b8;">Your spreadsheets run strictly in volatile session memory and are never saved on disk.</span></div>
+""", unsafe_allow_html=True)
 
     with c_right:
         st.subheader("🔐 Workspace Access")
@@ -198,10 +197,10 @@ if st.session_state.current_user is None:
 
     with st.expander("📜 Privacy Policy, Terms of Service & Data Compliance", expanded=False):
         st.markdown("""
-        * **Zero-Retention Privacy Policy:** Uploaded files are processed strictly in volatile session RAM and are never stored on persistent disk servers.
-        * **Minimal Metadata Exposure:** VORTEX-3D transmits only column names, summary statistics, and 5 sample rows—never your full proprietary spreadsheet.
-        * **Regulatory Compliance:** Engineered in alignment with GDPR and India's Digital Personal Data Protection (DPDP) Act standards. Support: **support@querypulse.ai**.
-        """)
+* **Zero-Retention Privacy Policy:** Uploaded files are processed strictly in volatile session RAM and are never stored on persistent disk servers.
+* **Minimal Metadata Exposure:** VORTEX-3D transmits only column names, summary statistics, and 5 sample rows—never your full proprietary spreadsheet.
+* **Regulatory Compliance:** Engineered in alignment with GDPR and India's Digital Personal Data Protection (DPDP) Act standards. Support: **support@querypulse.ai**.
+""")
     st.stop()
 
 
@@ -255,18 +254,18 @@ uinfo = st.session_state.users_db[ukey]
 
 with st.sidebar:
     st.markdown(f"""
-    <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1e293b;margin-bottom:12px;">
-        {logo_svg(36)}
-        <div>
-            <div style="font-weight:800;font-size:1rem;color:#fff;">QueryPulse AI</div>
-            <div style="font-size:0.72rem;color:#94a3b8;">Financial Analytics Suite</div>
-        </div>
-    </div>
-    <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:12px;margin-bottom:12px;">
-        <div style="font-weight:700;color:#fff;">👤 {uinfo['name']}</div>
-        <div style="font-size:0.8rem;color:#38bdf8;margin-top:4px;">{uinfo['plan']} • ⚡ {uinfo['credits']} Credits</div>
-    </div>
-    """, unsafe_allow_html=True)
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1e293b;margin-bottom:12px;">
+{logo_svg(36)}
+<div>
+<div style="font-weight:800;font-size:1rem;color:#fff;">QueryPulse AI</div>
+<div style="font-size:0.72rem;color:#94a3b8;">Financial Analytics Suite</div>
+</div>
+</div>
+<div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:12px;margin-bottom:12px;">
+<div style="font-weight:700;color:#fff;">👤 {uinfo['name']}</div>
+<div style="font-size:0.8rem;color:#38bdf8;margin-top:4px;">{uinfo['plan']} • ⚡ {uinfo['credits']} Credits</div>
+</div>
+""", unsafe_allow_html=True)
 
     if st.button("🚪 Sign Out", use_container_width=True):
         st.session_state.current_user = None
@@ -301,18 +300,18 @@ with st.sidebar:
 
 st.markdown(f"""
 <div class="hero-box">
-    <div class="brand-flex">
-        {logo_svg(56)}
-        <div>
-            <div style="font-size:1.65rem;font-weight:800;color:#fff;">QueryPulse AI</div>
-            <div style="font-size:0.9rem;color:#c7d2fe;">Enterprise Financial Intelligence & Autonomous AI Data Copilot</div>
-        </div>
-    </div>
-    <div style="margin-top:10px;">
-        <span class="pill-blue">● In-Memory Engine Online</span>
-        <span class="pill-blue">📁 {ds_name} ({len(df):,} rows)</span>
-        <span class="pill-gold">⚡ {uinfo['credits']} AI Credits</span>
-    </div>
+<div class="brand-flex">
+{logo_svg(56)}
+<div>
+<div style="font-size:1.65rem;font-weight:800;color:#fff;">QueryPulse AI</div>
+<div style="font-size:0.9rem;color:#c7d2fe;">Enterprise Financial Intelligence & Autonomous AI Data Copilot</div>
+</div>
+</div>
+<div style="margin-top:10px;">
+<span class="pill-blue">● In-Memory Engine Online</span>
+<span class="pill-blue">📁 {ds_name} ({len(df):,} rows)</span>
+<span class="pill-gold">⚡ {uinfo['credits']} AI Credits</span>
+</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -365,15 +364,15 @@ with tab1:
 
 with tab2:
     st.markdown(f"""
-    <div class="vortex-box">
-        <div class="bot-3d"><div class="bot-head"><div class="bot-visor"><div class="bot-eye"></div><div class="bot-eye"></div></div></div><div class="bot-body"></div></div>
-        <div>
-            <div style="font-size:0.75rem;font-weight:700;color:#38bdf8;">● AUTONOMOUS NEURAL CORE ONLINE</div>
-            <h3 style="margin:4px 0;">VORTEX-3D Autonomous Financial Analyst</h3>
-            <p style="margin:0;font-size:0.88rem;">Scanning <strong>{len(df):,} rows</strong> across <strong>{len(df.columns)} columns</strong> (1 Query = 1 Credit).</p>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="vortex-box">
+<div class="bot-3d"><div class="bot-head"><div class="bot-visor"><div class="bot-eye"></div><div class="bot-eye"></div></div></div><div class="bot-body"></div></div>
+<div>
+<div style="font-size:0.75rem;font-weight:700;color:#38bdf8;">● AUTONOMOUS NEURAL CORE ONLINE</div>
+<h3 style="margin:4px 0;">VORTEX-3D Autonomous Financial Analyst</h3>
+<p style="margin:0;font-size:0.88rem;">Scanning <strong>{len(df):,} rows</strong> across <strong>{len(df.columns)} columns</strong> (1 Query = 1 Credit).</p>
+</div>
+</div>
+""", unsafe_allow_html=True)
 
     if "ai_q" not in st.session_state:
         st.session_state.ai_q = ""
@@ -447,22 +446,21 @@ with tab4:
 with tab5:
     st.subheader("🛡️ Privacy Policy & Zero-Retention Security")
     st.markdown("""
-    * **Ephemeral In-Memory Processing:** Spreadsheets run strictly in volatile RAM and are never stored on permanent disk servers.
-    * **Zero Raw-Data Exposure:** External AI endpoints receive only column headers, statistical summaries, and 5 sample rows.
-    * **SHA-256 Encryption & Compliance:** Protected with SHA-256 credential hashing in alignment with GDPR and DPDP Act standards.
-    """)
+* **Ephemeral In-Memory Processing:** Spreadsheets run strictly in volatile RAM and are never stored on permanent disk servers.
+* **Zero Raw-Data Exposure:** External AI endpoints receive only column headers, statistical summaries, and 5 sample rows.
+* **SHA-256 Encryption & Compliance:** Protected with SHA-256 credential hashing in alignment with GDPR and DPDP Act standards.
+""")
     if st.button("🧹 Purge Session Cache Now"):
         st.cache_data.clear()
         st.success("✅ Session RAM Cache Purged!")
 
 st.markdown("""
 <div class="footer-wrap">
-    <div class="footer-cols">
-        <div><h5>📈 QueryPulse AI</h5><p style="font-size:0.82rem;">Autonomous Financial BI & AI Data Analyst Platform.</p></div>
-        <div><h5>Platform</h5><p style="font-size:0.82rem;">• Executive BI Dashboard<br>• VORTEX-3D AI Analyst<br>• Excel & CSV Export</p></div>
-        <div><h5>Security</h5><p style="font-size:0.82rem;">• Zero-Retention RAM<br>• GDPR & DPDP Compliant<br>• SHA-256 Auth</p></div>
-        <div><h5>Support</h5><p style="font-size:0.82rem;">• support@querypulse.ai<br>• Made in India 🇮🇳</p></div>
-    </div>
+<div class="footer-cols">
+<div><h5>📈 QueryPulse AI</h5><p style="font-size:0.82rem;">Autonomous Financial BI & AI Data Analyst Platform.</p></div>
+<div><h5>Platform</h5><p style="font-size:0.82rem;">• Executive BI Dashboard<br>• VORTEX-3D AI Analyst<br>• Excel & CSV Export</p></div>
+<div><h5>Security</h5><p style="font-size:0.82rem;">• Zero-Retention RAM<br>• GDPR & DPDP Compliant<br>• SHA-256 Auth</p></div>
+<div><h5>Support</h5><p style="font-size:0.82rem;">• support@querypulse.ai<br>• Made in India 🇮🇳</p></div>
+</div>
 </div>
 """, unsafe_allow_html=True)
-
